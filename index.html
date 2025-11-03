@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>흡연의 진실 30820 하태인: 통계와 중독</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans KR', sans-serif; }
+        .chart-container { position: relative; width: 100%; max-width: 600px; margin-left: auto; margin-right: auto; height: 300px; max-height: 400px; }
+        @media (min-width: 640px) { .chart-container { height: 350px; } }
+        nav a { transition: color 0.3s, border-bottom-color 0.3s; }
+        nav a:hover { color: #0d9488; }
+        .section-title { font-size: 2.25rem; font-weight: 700; margin-bottom: 1.5rem; text-align: center; }
+        .section-intro { font-size: 1.125rem; color: #374151; max-width: 48rem; margin: 0 auto 3rem auto; text-align: center; }
+    </style>
+</head>
+<body class="bg-stone-50 text-slate-800">
+
+    <nav class="bg-white/90 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="text-2xl font-bold text-teal-700">흡연의 진실</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#home" class="nav-link text-gray-700 hover:text-teal-600 px-3 py-2 rounded-md text-sm font-medium">홈</a>
+                        <a href="#rates" class="nav-link text-gray-700 hover:text-teal-600 px-3 py-2 rounded-md text-sm font-medium">흡연 실태</a>
+                        <a href="#addiction" class="nav-link text-gray-700 hover:text-teal-600 px-3 py-2 rounded-md text-sm font-medium">중독의 원리</a>
+                        <a href="#quitting" class="nav-link text-gray-700 hover:text-teal-600 px-3 py-2 rounded-md text-sm font-medium">금연의 어려움</a>
+                        <a href="#resources" class="nav-link text-gray-700 hover:text-teal-600 px-3 py-2 rounded-md text-sm font-medium">도움 자료</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white">
+                        <span class="sr-only">메뉴 열기</span>
+                        <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="md:hidden hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="nav-link-mobile text-gray-700 hover:bg-gray-50 hover:text-teal-600 block px-3 py-2 rounded-md text-base font-medium">홈</a>
+                <a href="#rates" class="nav-link-mobile text-gray-700 hover:bg-gray-50 hover:text-teal-600 block px-3 py-2 rounded-md text-base font-medium">흡연 실태</a>
+                <a href="#addiction" class="nav-link-mobile text-gray-700 hover:bg-gray-50 hover:text-teal-600 block px-3 py-2 rounded-md text-base font-medium">중독의 원리</a>
+                <a href="#quitting" class="nav-link-mobile text-gray-700 hover:bg-gray-50 hover:text-teal-600 block px-3 py-2 rounded-md text-base font-medium">금연의 어려움</a>
+                <a href="#resources" class="nav-link-mobile text-gray-700 hover:bg-gray-50 hover:text-teal-600 block px-3 py-2 rounded-md text-base font-medium">도움 자료</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section id="home" class="py-20 bg-white">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-4xl md:text-5xl font-bold text-teal-800 mb-6">시작하기 전에 알아야 할 진실</h1>
+                <p class="text-xl text-slate-700 max-w-3xl mx-auto">
+                    흡연은 단순한 습관이 아닙니다. 이 페이지는 데이터와 통계를 통해
+                    현재의 흡연 실태와 금연이 왜 그토록 어려운지 탐구합니다.
+                </p>
+                <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-stone-100 p-6 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-bold text-teal-700 mb-2">19.3%</h3>
+                        <p class="text-slate-600">한국 성인 현재 흡연율 (2022년 기준)</p>
+                    </div>
+                    <div class="bg-stone-100 p-6 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-bold text-teal-700 mb-2">70% 이상</h3>
+                        <p class="text-slate-600">매일 흡연자가 니코틴 의존 상태</p>
+                    </div>
+                    <div class="bg-stone-100 p-6 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-bold text-teal-700 mb-2">단 3-5%</h3>
+                        <p class="text-slate-600">특별한 도움 없이 금연 성공 확률</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="rates" class="py-20">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="section-title text-slate-900">우리의 현주소: 흡연 실태</h2>
+                <p class="section-intro">
+                    데이터는 현재 우리의 모습을 보여줍니다. 한국의 성인 및 청소년 흡연율은
+                    성별, 연령별로 어떻게 나타나고 있을까요?
+                </p>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <h3 class="text-xl font-bold text-center mb-4">성인 성별 현재 흡연율 (2022)</h3>
+                        <div class="chart-container">
+                            <canvas id="genderRateChart"></canvas>
+                        </div>
+                        <p class="text-sm text-slate-500 mt-4 text-center">출처: 국민건강영양조사</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <h3 class="text-xl font-bold text-center mb-4">청소년 현재 흡연율 (2023)</h3>
+                        <div class="chart-container">
+                            <canvas id="youthRateChart"></canvas>
+                        </div>
+                        <p class="text-sm text-slate-500 mt-4 text-center">출처: 청소년건강행태조사</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="addiction" class="py-20 bg-white">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="section-title text-slate-900">왜 끊기 어려운가?: 니코틴 중독</h2>
+                <p class="section-intro">
+                    금연이 '의지'만의 문제가 아닌 이유. 니코틴은 우리 뇌의 보상 회로를
+                    어떻게 변화시키고 중독에 이르게 할까요?
+                </p>
+                <div class="flex flex-col md:flex-row justify-center items-center space-y-4 md:space-y-0 md:space-x-4">
+                    <div class="w-full md:w-1/4 bg-stone-100 p-6 rounded-lg shadow-md text-center">
+                        <div class="text-3xl mb-2">1️⃣</div>
+                        <h3 class="text-xl font-bold text-teal-700 mb-2">흡입 및 뇌 도달</h3>
+                        <p class="text-slate-600">니코틴이 폐를 통해 흡수되어 단 7초 만에 뇌에 도달합니다.</p>
+                    </div>
+                    <div class="text-2xl text-slate-400 hidden md:block">➡️</div>
+                    <div class="text-2xl text-slate-400 md:hidden">⬇️</div>
+                    <div class="w-full md:w-1/4 bg-stone-100 p-6 rounded-lg shadow-md text-center">
+                        <div class="text-3xl mb-2">2️⃣</div>
+                        <h3 class="text-xl font-bold text-teal-700 mb-2">도파민 분비</h3>
+                        <p class="text-slate-600">뇌의 쾌락 중추를 자극해 '행복 호르몬'인 도파민을 방출시킵니다.</p>
+                    </div>
+                    <div class="text-2xl text-slate-400 hidden md:block">➡️</div>
+                    <div class="text-2xl text-slate-400 md:hidden">⬇️</div>
+                    <div class="w-full md:w-1/4 bg-stone-100 p-6 rounded-lg shadow-md text-center">
+                        <div class="text-3xl mb-2">3️⃣</div>
+                        <h3 class="text-xl font-bold text-teal-700 mb-2">내성 및 금단</h3>
+                        <p class="text-slate-600">뇌가 니코틴에 익숙해져 더 많은 양을 원하게 되고, 부족하면 금단 증상을 겪습니다.</p>
+                    </div>
+                </div>
+                <p class="text-center text-lg text-slate-700 mt-10 max-w-2xl mx-auto">
+                    이 과정이 반복되면서 뇌는 니코틴 없이는 정상적인 기능이 어려운 상태, 즉 '중독' 상태가 됩니다.
+                </p>
+            </div>
+        </section>
+
+        <section id="quitting" class="py-20">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="section-title text-slate-900">금연의 어려움: 데이터로 보기</h2>
+                <p class="section-intro">
+                    "한 번 시작하면 빠져나오기 어렵다"는 말은 데이터로 증명됩니다.
+                    금연 시도와 성공률에 대한 통계를 확인해 보세요.
+                </p>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <h3 class="text-xl font-bold text-center mb-4">금연 시도 후 재흡연율 (1년 이내)</h3>
+                        <div class="chart-container">
+                            <canvas id="relapseChart"></canvas>
+                        </div>
+                        <p class="text-sm text-slate-500 mt-4 text-center">출처: 국가 금연 지원 서비스 백서 </p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <h3 class="text-xl font-bold text-center mb-4">금연 성공률 비교 (6개월 기준)</h3>
+                        <div class="chart-container">
+                            <canvas id="successRateChart"></canvas>
+                        </div>
+                        <p class="text-sm text-slate-500 mt-4 text-center">출처: 보건복지부 </p>
+                    </div>
+                </div>
+                <div class="mt-12 bg-teal-50 border-l-4 border-teal-500 p-6 rounded-md shadow-sm">
+                    <h4 class="text-lg font-bold text-teal-800">핵심 요약</h4>
+                    <p class="text-teal-700">
+                        위 차트에서 보듯이, 금연을 시도한 사람 10명 중 9명 이상이 1년 이내에 다시 흡연을 시작합니다.
+                        하지만 전문가의 도움(상담, 약물치료 등)을 받을 경우, 혼자 시도할 때보다 금연 성공률이
+                        최대 6~8배까지 높아질 수 있습니다.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="resources" class="py-20 bg-white">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="section-title text-slate-900">도움 자료 및 예방 영상</h2>
+                <p class="section-intro">
+                    금연은 혼자만의 싸움이 아닙니다. 활용할 수 있는 다양한 자료와
+                    경각심을 일깨워주는 예방 영상을 확인해 보세요.
+                </p>
+                
+                <h3 class="text-2xl font-bold text-slate-800 mb-6 text-center">도움이 되는 링크</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+                    <a href="https://www.nosmokeguide.go.kr/" target="_blank" rel="noopener noreferrer" class="block bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300">
+                        <h4 class="text-xl font-bold text-teal-700 mb-2">금연길라잡이</h4>
+                        <p class="text-slate-600">보건복지부에서 운영하는 국가 금연 지원 포털. 금연 정보, 온라인 상담, 지원 프로그램 안내.</p>
+                    </a>
+                    <a href="#" class="block bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300">
+                        <h4 class="text-xl font-bold text-teal-700 mb-2">금연상담전화 (1544-9030)</h4>
+                        <p class="text-slate-600">전문가와의 일대일 전화 상담을 통해 금연 계획을 세우고 실천을 도움받을 수 있습니다.</p>
+                    </a>
+                </div>
+
+                <h3 class="text-2xl font-bold text-slate-800 mb-6 text-center">금연 예방 영상</h3>
+                <p class="text-center text-slate-600 mb-8"></p>
+                
+                <div class="max-w-xl mx-auto">
+                    <!-- 외부 탭으로 영상 열기 버튼 -->
+                    <div class="text-center">
+                        <button onclick="window.open('https://youtu.be/I1ylTh2V-qU?si=WjVyFgiH5WoFo-WK','_blank')" class="bg-teal-600 hover:bg-teal-700 text-white font-semibold py-3 px-6 rounded-lg shadow-md">
+                            영상 보기
+                        </button>
+                    </div>
+                 </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-800 text-slate-300 py-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p>본 페이지는 흡연의 위험성과 금연의 중요성에 대한 정보 제공을 목적으로 제작되었습니다.</p>
+            <p class="text-sm mt-2">데이터 출처: 보건복지부, 질병관리청, 국가금연지원센터 (명시된 자료 기준)</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const chartOptions = {
+                responsive: true, maintainAspectRatio: false,
+                plugins: { tooltip: { callbacks: { label: (ctx)=> (ctx.dataset.label?ctx.dataset.label+': ':'') + (ctx.parsed!==null?ctx.parsed+'%':'') }}, legend: { position: 'bottom' } },
+                scales: { y: { beginAtZero: true, ticks: { callback: v => v + '%' } } }
+            };
+            const pieChartOptions = { responsive: true, maintainAspectRatio: false, plugins: { tooltip: { callbacks: { label: (ctx)=> (ctx.label?ctx.label+': ':'') + (ctx.parsed!==null?ctx.parsed+'%':'') }}, legend: { position: 'bottom' } } };
+
+            const genderRateCtx = document.getElementById('genderRateChart').getContext('2d');
+            new Chart(genderRateCtx, { type: 'bar', data: { labels: ['남성','여성'], datasets:[{ label:'현재 흡연율', data:[30.0,6.9], backgroundColor:['rgba(59,130,246,0.7)','rgba(239,68,68,0.7)'], borderColor:['rgba(59,130,246,1)','rgba(239,68,68,1)'], borderWidth:1 }] }, options: chartOptions });
+
+            const youthRateCtx = document.getElementById('youthRateChart').getContext('2d');
+            new Chart(youthRateCtx, { type:'bar', data:{ labels:['전체','남학생','여학생'], datasets:[{ label:'현재 흡연율', data:[4.2,5.6,2.7], backgroundColor:['rgba(13,148,136,0.7)','rgba(59,130,246,0.7)','rgba(239,68,68,0.7)'], borderColor:['rgba(13,148,136,1)','rgba(59,130,246,1)','rgba(239,68,68,1)'], borderWidth:1 }] }, options: chartOptions });
+
+            const relapseCtx = document.getElementById('relapseChart').getContext('2d');
+            new Chart(relapseCtx, { type:'doughnut', data:{ labels:['재흡연 (1년 이내)','금연 유지'], datasets:[{ label:'금연 시도 결과', data:[90,10], backgroundColor:['rgba(220,38,38,0.7)','rgba(13,148,136,0.7)'], hoverOffset:4 }] }, options: pieChartOptions });
+
+            const successRateCtx = document.getElementById('successRateChart').getContext('2d');
+            new Chart(successRateCtx, { type:'bar', data:{ labels:['스스로의 의지','전문가 도움 (상담+약물)'], datasets:[{ label:'6개월 금연 성공률', data:[4,28], backgroundColor:['rgba(234,179,8,0.7)','rgba(13,148,136,0.7)'], borderColor:['rgba(234,179,8,1)','rgba(13,148,136,1)'], borderWidth:1 }] }, options: chartOptions });
+
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileMenuButton && mobileMenu) {
+                mobileMenuButton.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+            }
+
+            const navLinks = document.querySelectorAll('.nav-link, .nav-link-mobile');
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = link.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({ top: targetElement.offsetTop - 64, behavior: 'smooth' });
+                    }
+                    if (mobileMenu && !mobileMenu.classList.contains('hidden')) mobileMenu.classList.add('hidden');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
